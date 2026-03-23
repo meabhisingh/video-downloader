@@ -1,0 +1,30 @@
+services:
+  app:
+    build: ./app
+    container_name: yt-app
+    volumes:
+      - ./downloads:/downloads
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+
+  worker:
+    build: ./worker
+    container_name: yt-worker
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./downloads:/downloads
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: yt-redis
+    ports:
+      - "6379:6379"
